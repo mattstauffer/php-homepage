@@ -24,8 +24,7 @@ The new content explains PHP’s role across the web, shows its package ecosyste
 
 ## Source
 
-`index.html` and everything under `styles/`, `js/`, `fonts/`, and `images/` are a snapshot of the homepage in [web-php](https://github.com/php/web-php), rendered from `public/index.php`. The CSS, JS, fonts, and images are byte-for-byte copies. The HTML matches the rendered output exactly, except for URLs: the `<base>` tag is removed, `/cached.php?...&f=X` asset URLs point straight at `/X`, and page links point at `https://www.php.net/`. It also adds one inline script so `?theme=dark`, `?theme=light`, or `?theme=system` picks the theme, for accessibility checkers like WAVE that can't click the theme toggle. The chosen theme is saved, just like clicking the toggle, so it sticks for later visits in that browser until you change it.
-
+`index.html` and everything under `styles/`, `js/`, `fonts/`, and `images/` are a snapshot of the homepage in [web-php](https://github.com/php/web-php), rendered from `public/index.php`. The CSS, JS, fonts, and images are byte-for-byte copies. The HTML matches the rendered output exactly, except for URLs: the `<base>` tag is removed, `/cached.php?...&f=X` asset URLs point straight at `/X`, and page links point at `https://www.php.net/`.
 To refresh the snapshot from a local web-php checkout (defaults to `../web-php`):
 
 ```sh
@@ -41,3 +40,7 @@ php -S localhost:8000
 ```
 
 Search doesn't work in the snapshot, because it loads its index from a PHP endpoint on php.net.
+
+## Dark mode without JavaScript
+
+`index.php` serves `index.html` unchanged, except that `?theme=dark` adds `class="dark"` to the `<html>` tag. That lets tools that don't run JavaScript, like WebAIM's WAVE, check the dark theme. In a normal browser, `js/site-header.js` then reapplies your saved or system theme, so use the theme toggle there instead.

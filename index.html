@@ -40,14 +40,6 @@
 <link rel="stylesheet" type="text/css" href="/styles/homepage.css" media="screen">
 <link rel="stylesheet" type="text/css" href="/styles/shared-footer.css" media="screen">
 
-<script>
-(() => {
-    const theme = new URLSearchParams(location.search).get('theme');
-    if (['dark', 'light', 'system'].includes(theme)) {
-        try { localStorage.setItem('theme', theme); } catch {}
-    }
-})();
-</script>
 <script type="text/javascript" src="/js/ext/FuzzySearch.min.js"></script>
 <script type="text/javascript" src="/js/search.js"></script>
 <script type="text/javascript" src="/js/keyboard.js"></script>

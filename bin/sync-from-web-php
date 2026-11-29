@@ -11,10 +11,6 @@ The only changes made to the HTML are the ones a static host needs:
   - Root-relative page links (/docs.php, /releases/8.6/, ...) and the render
     server's origin become https://www.php.net/ URLs.
 
-It also adds one inline script (THEME_PARAM_SCRIPT) so ?theme=dark, ?theme=light,
-or ?theme=system picks the theme, for accessibility checkers like WAVE that
-can't click the theme toggle.
-
 CSS and JS use root-relative paths, so serve this repo from a web root
 (e.g. `php -S localhost:8000`) rather than opening index.html directly.
 
@@ -41,18 +37,6 @@ ASSET_DIRS = ('styles/', 'fonts/', 'js/', 'images/')
 
 # Assets referenced from JS rather than from the HTML or CSS.
 EXTRA_ASSETS = ['images/php_konami.gif']
-
-# Runs before js/site-header.js, which applies the theme saved under the same
-# localStorage key, so the page and the theme toggle both pick it up.
-THEME_PARAM_SCRIPT = '''<script>
-(() => {
-    const theme = new URLSearchParams(location.search).get('theme');
-    if (['dark', 'light', 'system'].includes(theme)) {
-        try { localStorage.setItem('theme', theme); } catch {}
-    }
-})();
-</script>
-'''
 
 
 def render() -> str:
@@ -94,12 +78,7 @@ def rewrite(html: str) -> str:
             return match[0]
         return f'{attr}="{PHP_NET}{path}"'
 
-    html = re.sub(r'\b(href|src)="/(?!/)([^"]*)"', link, html)
-
-    first_script = html.index('<script')
-    assert first_script < html.index('src="/js/site-header.js"'), 'expected site-header.js to load after the first script'
-
-    return html[:first_script] + THEME_PARAM_SCRIPT + html[first_script:]
+    return re.sub(r'\b(href|src)="/(?!/)([^"]*)"', link, html)
 
 
 def assets(html: str) -> set[str]:
