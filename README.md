@@ -22,6 +22,22 @@ This concept gives the homepage a new story while keeping it visibly connected t
 
 The new content explains PHP’s role across the web, shows its package ecosystem, and gives visitors clear next steps. A larger hero illustration, interactive code editor, Foundation callout, and small release timeline extend the approved visual language for the broader job of a homepage.
 
-## Sharing
+## Source
 
-The SVG icons are embedded into `index.html` so it can be opened directly after unzipping; the SVG files are also included for editing. Tailwind and the web fonts still load from online CDNs.
+`index.html` and everything under `styles/`, `js/`, `fonts/`, and `images/` are a snapshot of the homepage in [web-php](https://github.com/php/web-php), rendered from `public/index.php`. The CSS, JS, fonts, and images are byte-for-byte copies. The HTML matches the rendered output exactly, except for URLs: the `<base>` tag is removed, `/cached.php?...&f=X` asset URLs point straight at `/X`, and page links point at `https://www.php.net/`.
+
+To refresh the snapshot from a local web-php checkout (defaults to `../web-php`):
+
+```sh
+bin/sync-from-web-php [path/to/web-php]
+```
+
+## Viewing
+
+The CSS and JS use root-relative paths, so serve the repo from a web root rather than opening `index.html` directly:
+
+```sh
+php -S localhost:8000
+```
+
+Search doesn't work in the snapshot, because it loads its index from a PHP endpoint on php.net.
