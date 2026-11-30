@@ -3,10 +3,47 @@
  */
 (() => {
     document.addEventListener('DOMContentLoaded', () => {
+        initReleaseVarnish();
         initReleaseHistory();
         initExampleTabs();
         initImportFolds();
     });
+
+    function initReleaseVarnish() {
+        const numeral = document.querySelector('.release-card__numeral');
+        const varnish = numeral?.querySelector('.release-card__varnish');
+
+        if (!varnish) {
+            return;
+        }
+
+        const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+
+        function lightFromPointer(event) {
+            if (!allowMotion.matches || event.pointerType !== 'mouse') {
+                return;
+            }
+
+            const { left, top, width, height } = varnish.getBoundingClientRect();
+            const x = Math.min(1, Math.max(0, (event.clientX - left) / width));
+            const y = Math.min(1, Math.max(0, (event.clientY - top) / height));
+
+            // The mask is wider than the digits, so smaller positions move its highlight right.
+            varnish.style.setProperty('--sheen-position', (88 - x * 76) + '%');
+            varnish.style.setProperty('--sheen-angle', (100 + y * 24) + 'deg');
+        }
+
+        function resetLight() {
+            varnish.style.removeProperty('--sheen-position');
+            varnish.style.removeProperty('--sheen-angle');
+        }
+
+        numeral.addEventListener('pointerenter', lightFromPointer);
+        numeral.addEventListener('pointermove', lightFromPointer);
+        numeral.addEventListener('pointerleave', resetLight);
+        numeral.addEventListener('pointercancel', resetLight);
+        allowMotion.addEventListener('change', resetLight);
+    }
 
     function initReleaseHistory() {
         const history = document.querySelector('[data-release-history]');
