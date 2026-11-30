@@ -6,6 +6,12 @@
  * file holds the homepage's own tokens and layout.
  */
 
+@font-face {
+    font-family: "Satisfy";
+    src: url("/fonts/Satisfy/woff2/satisfy-latin.woff2") format("woff2");
+    font-display: swap;
+}
+
 /* --- Tokens ------------------------------------------------------------- */
 
 :root {
@@ -24,6 +30,58 @@
 
 .home-page {
     isolation: isolate;
+}
+
+[data-ink-button] {
+    --button-ink-low: #312073;
+    --button-ink-high: #9079ec;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    corner-shape: squircle;
+}
+
+@supports (corner-shape: squircle) {
+    [data-ink-button] {
+        --button-corner-radius: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-ink-button] {
+        transition: background-color 320ms ease-in-out, color 300ms ease-in-out;
+    }
+}
+
+:is(.button--soft, .release-pill)[data-ink-button] {
+    --button-ink-low: #b29bdb;
+    --button-ink-high: #fffaff;
+}
+
+.dark [data-ink-button] {
+    --button-ink-low: #9274d5;
+    --button-ink-high: #f9ebff;
+}
+
+.dark :is(.button--soft, .release-pill)[data-ink-button] {
+    --button-ink-low: #49325e;
+    --button-ink-high: #755b98;
+}
+
+[data-ink-button] > canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .9;
+    transition: opacity 220ms ease-out;
+}
+
+[data-ink-button] > canvas.is-fading {
+    opacity: 0;
+    transition-duration: 800ms;
 }
 
 .section {
@@ -59,6 +117,30 @@
 .section-title--small {
     max-width: none;
     letter-spacing: -.025em;
+}
+
+.section-title__handwritten {
+    position: relative;
+    display: inline-block;
+    color: var(--brand);
+    font-family: "Satisfy", cursive;
+    font-size: 1.075em;
+    line-height: .82;
+    font-weight: 400;
+    font-feature-settings: normal;
+    letter-spacing: normal;
+    transform: rotate(-2deg);
+}
+
+.section-title__handwritten::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -.11em;
+    height: .16em;
+    background-color: currentColor;
+    mask: url("/images/homepage/handwritten-underline.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
 }
 
 .section-intro--center {
@@ -1145,32 +1227,93 @@
 }
 
 .release-card__numeral {
+    --sheen-angle: 112deg;
+    --sheen-position: 44%;
+    --varnish-base: light-dark(#57409f, #d9d0e8);
     position: relative;
+    isolation: isolate;
     margin-block: 2rem;
     font-size: 9rem;
     line-height: .82;
     font-weight: 700;
     letter-spacing: -.1em;
     font-variant-numeric: tabular-nums;
-    color: var(--brand);
+    color: var(--varnish-base);
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
 }
 
 .release-card__numeral p {
     position: relative;
+    text-shadow:
+        .008em .012em .009em light-dark(#59457970, #0e0919b8),
+        .043em .066em .055em light-dark(#58437848, #0b0517a6);
 }
 
-.release-card__numeral .release-card__numeral-outline {
+.release-card__halftone,
+.release-card__varnish {
     position: absolute;
-    top: .75rem;
-    left: 1rem;
-    pointer-events: none;
+    inset: 0 auto auto 0;
+    width: max-content;
+    padding-inline-end: .12em;
     color: transparent;
-    -webkit-text-stroke: 1px var(--brand);
-    opacity: .35;
+    background-clip: text;
+    pointer-events: none;
 }
 
-.release-card__numeral-outline::before {
-    content: attr(data-text);
+.release-card__halftone {
+    --offset: clamp(8px, .064em, 20px);
+    --dot-ink: light-dark(#75608d, #a893c0);
+    --dot-pitch: clamp(3px, .019em, 5px);
+    background-image: radial-gradient(circle closest-side, var(--dot-ink) 56%, transparent 76%);
+    background-size: var(--dot-pitch) var(--dot-pitch);
+    transform: translate(var(--offset), var(--offset));
+    opacity: .36;
+}
+
+.release-card__numeral::before,
+.release-card__varnish {
+    mask-image: linear-gradient(var(--sheen-angle), transparent 27%, black 46% 51%, transparent 73%);
+    mask-size: 220% 100%;
+    mask-repeat: no-repeat;
+    mask-position: var(--sheen-position) 0;
+}
+
+.release-card__numeral::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -.16em;
+    bottom: -.18em;
+    left: -.1em;
+    width: 1.75em;
+    background: radial-gradient(ellipse closest-side, light-dark(#fff9ed, #534460) 15%, transparent);
+    pointer-events: none;
+}
+
+.release-card__varnish {
+    --lit-ink: light-dark(#a48acb, #faf2ea);
+    --engraving: light-dark(#dfcce9, #ad99c4);
+    background-image:
+        repeating-radial-gradient(
+            ellipse 90% 150% at 22% 138%,
+            transparent 0 3px,
+            var(--engraving) 3.6px 4.2px,
+            transparent 4.8px
+        ),
+        linear-gradient(
+            var(--sheen-angle),
+            var(--varnish-base) 4%,
+            var(--lit-ink) calc(96% - var(--sheen-position)),
+            var(--varnish-base) 92%
+        );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .release-card__varnish {
+        transition: mask-position 100ms ease-out;
+    }
 }
 
 .release-card__plus {
@@ -1207,7 +1350,6 @@
 .dark .release-card__logo {
     fill: var(--ink);
 }
-.dark .release-card__numeral,
 .dark .release-card__dates a {
     color: var(--ink);
 }
@@ -1989,6 +2131,12 @@
 
 /* High contrast modes drop backgrounds, which carry the selected tab and the timeline ticks. */
 @media (forced-colors: active) {
+    .release-card__numeral::before,
+    .release-card__halftone,
+    .release-card__varnish {
+        display: none;
+    }
+
     .code-showcase__tab::before,
     .history__mark::after {
         forced-color-adjust: none;
