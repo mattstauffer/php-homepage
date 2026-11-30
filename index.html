@@ -46,6 +46,7 @@
 <script type="text/javascript" src="/js/site-header.js"></script>
 <script type="text/javascript" src="/js/copy-code.js"></script>
 <script type="text/javascript" src="/js/homepage.js"></script>
+<script type="module" src="/js/button-ink.js"></script>
 
 <meta name="Description" content="Build websites, APIs, and applications with PHP: a modern, open source language with mature tools and a global community." />
 
@@ -75,7 +76,7 @@
   <path d="m41.093 0 7.314 0-2.067 10.123 6.572 0c3.604 0.071 6.289 0.813 8.056 2.226 1.802 1.413 2.332 4.099 1.59 8.056l-3.551 17.649-7.42 0 3.392-16.854c0.353-1.767 0.247-3.021-0.318-3.763-0.565-0.742-1.784-1.113-3.657-1.113l-5.883-0.053-4.346 21.783-7.314 0 7.632-38.054 0 0" />
   <path d="m70.412 10.123 14.204 0c4.169 0.035 7.19 1.237 9.063 3.604 1.873 2.367 2.491 5.6 1.855 9.699-0.247 1.873-0.795 3.71-1.643 5.512-0.813 1.802-1.943 3.427-3.392 4.876-1.767 1.837-3.657 3.003-5.671 3.498-2.014 0.495-4.099 0.742-6.254 0.742l-6.36 0-2.014 10.07-7.367 0 7.579-38.001 0 0m6.201 6.042-3.18 15.9c0.212 0.035 0.424 0.053 0.636 0.053 0.247 0 0.495 0 0.742 0 3.392 0.035 6.219-0.3 8.48-1.007 2.261-0.742 3.781-3.321 4.558-7.738 0.636-3.71 0-5.848-1.908-6.413-1.873-0.565-4.222-0.83-7.049-0.795-0.424 0.035-0.83 0.053-1.219 0.053-0.353 0-0.724 0-1.113 0l0.053-0.053" />
 </svg></a>
-        <a href="#release" class="release-pill">8.6 is here<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+        <a href="#release" class="release-pill" data-ink-button>8.6 is here<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd" />
 </svg></a>
       </div>
@@ -122,7 +123,7 @@
       <a href="https://www.php.net/docs.php">Documentation</a>
       <a href="https://www.php.net/get-involved.php">Get Involved</a>
       <a href="https://www.php.net/support.php">Help</a>
-      <a href="#release" class="release-pill release-pill--menu">8.6 is here<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+      <a href="#release" class="release-pill release-pill--menu" data-ink-button>8.6 is here<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd" />
 </svg></a>
     </nav>
@@ -137,7 +138,7 @@
           <p class="hero__lead">Build your next project on it, too. Whether it's a website, an API, or a command-line tool, PHP is fast, flexible, pragmatic, and open source, with a mature ecosystem and a global community behind it.</p>
           <div class="hero__cta">
             <div class="hero__actions">
-              <a href="#start" class="button button--primary">Start building with PHP<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+              <a href="#start" class="button button--primary" data-ink-button>Start building with PHP<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M4.22 4.22a.75.75 0 0 0 0 1.06L9.44 10.5H5.75a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 .75-.75v-5.5a.75.75 0 0 0-1.5 0v3.69L5.28 4.22a.75.75 0 0 0-1.06 0Z" clip-rule="evenodd" />
 </svg></a>
               <a href="#proof" class="text-link">Learn more<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
@@ -1138,7 +1139,7 @@ class </span><span class="default">GreetCommand
             <p class="lead">For 31 years, PHP has evolved through public proposals, discussion, and votes, <strong>free from corporate control.</strong></p>
             <p class="lead">Contribute to the language, improve the docs, or help someone get started. There’s a place for you here.</p>
             <div class="community__actions">
-              <a href="https://www.php.net/get-involved.php" class="button button--primary">Get involved<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+              <a href="https://www.php.net/get-involved.php" class="button button--primary" data-ink-button>Get involved<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd" />
 </svg></a>
               <a href="https://wiki.php.net/rfc" class="text-link">Explore the RFCs<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
@@ -1162,7 +1163,7 @@ class </span><span class="default">GreetCommand
               <p class="lead">Your support funds work on PHP’s core, helping maintain and improve the language that so much of the Internet depends on.</p>
             </div>
             <div class="foundation-card__footer">
-              <a href="https://thephp.foundation/sponsor/" class="button button--soft">Donate to PHP<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+              <a href="https://thephp.foundation/sponsor/" class="button button--soft" data-ink-button>Donate to PHP<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd" />
 </svg></a>
               <a href="https://thephp.foundation/" class="text-link">Meet the Foundation<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
@@ -1180,7 +1181,7 @@ class </span><span class="default">GreetCommand
               <h2 id="start-heading" class="section-title section-title--large">Get started</h2>
               <p class="lead">Get PHP running, find your feet in the language, and explore a world of packages ready to help.</p>
             </div>
-            <a href="https://www.php.net/manual/getting-started.php" class="button button--primary">Get started with PHP<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+            <a href="https://www.php.net/manual/getting-started.php" class="button button--primary" data-ink-button>Get started with PHP<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
   <path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd" />
 </svg></a>
           </div>
@@ -1451,7 +1452,7 @@ class </span><span class="default">GreetCommand
                     </a>
                 </div>
 
-                <a href="https://thephp.foundation/sponsor/" target="_blank" class="button-primary">Donate</a>
+                <a href="https://thephp.foundation/sponsor/" target="_blank" class="button-primary" data-ink-button>Donate</a>
             </div>
             <div class="footer-links-container">
                 <div class="footer-links-grid">

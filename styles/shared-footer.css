@@ -311,7 +311,7 @@
 }
 
 .design-2026 .php-footer .button-primary {
-    border-radius: .75rem;
+    border-radius: var(--button-corner-radius, .75rem);
     color: #fff;
 }
 
