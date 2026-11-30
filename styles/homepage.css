@@ -1175,6 +1175,7 @@
 }
 
 .release-card__numeral {
+    --shadow-step: clamp(2px, .016em, 5px);
     position: relative;
     margin-block: 2rem;
     font-size: 9rem;
@@ -1186,21 +1187,28 @@
 }
 
 .release-card__numeral p {
+    --middle-offset: calc(2 * var(--shadow-step));
     position: relative;
+    text-shadow:
+        var(--shadow-step) var(--shadow-step) #c8b7e9,
+        var(--middle-offset) var(--middle-offset) #ac95d2;
 }
 
-.release-card__numeral .release-card__numeral-outline {
+.release-card__halftone {
+    --offset: calc(4 * var(--shadow-step));
+    --dot-ink: light-dark(#75608d, #a893c0);
+    --dot-pitch: clamp(3px, .019em, 5px);
     position: absolute;
-    top: .75rem;
-    left: 1rem;
-    pointer-events: none;
+    top: 0;
+    left: 0;
+    width: max-content;
+    padding-inline-end: .12em;
     color: transparent;
-    -webkit-text-stroke: 1px var(--brand);
-    opacity: .35;
-}
-
-.release-card__numeral-outline::before {
-    content: attr(data-text);
+    background-image: radial-gradient(circle closest-side, var(--dot-ink) 56%, transparent 76%);
+    background-size: var(--dot-pitch) var(--dot-pitch);
+    background-clip: text;
+    transform: translate(var(--offset), var(--offset));
+    pointer-events: none;
 }
 
 .release-card__plus {
