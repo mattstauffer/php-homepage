@@ -1,0 +1,231 @@
+@font-face {
+    font-family: "Caveat";
+    src: url("/fonts/Caveat/woff2/caveat-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+.elephpant-stop {
+    display: none;
+}
+
+@media screen {
+    .has-elephpant .elephpant-stop {
+        --stop-height: 5rem;
+        --path-width: clamp(7rem, max(15%, calc((100% - var(--page-width)) / 2 + 6rem)), 43%);
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: .25rem;
+        min-height: var(--stop-height);
+        overflow: clip;
+        pointer-events: none;
+    }
+
+    .elephpant-stop[data-from="right"] {
+        flex-direction: row-reverse;
+    }
+
+    .has-elephpant #language > .elephpant-stop {
+        top: 100px;
+        left: -50px;
+        /* Reserve clearance where the centered heading reaches into the elephant's lane. */
+        margin-block-end: clamp(0px, calc(68rem - 100%), 100px);
+    }
+
+    /* One local coordinate system tilts the walk, its prints and the note together. */
+    .elephpant-incline {
+        --path-width: clamp(7rem, 16vw, 12rem);
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: inherit;
+        min-width: 0;
+        min-height: 3rem;
+        margin-block: 2.5rem calc(var(--path-width) * .27);
+        margin-inline-start: -1rem;
+        transform: rotate(-15deg);
+        transform-origin: var(--path-width) center;
+    }
+
+    .elephpant-stop .elephpant-incline p {
+        max-width: 10rem;
+    }
+
+    /* The path and the bubble occupy separate boxes in the section's whitespace. */
+    .elephpant-path {
+        position: relative;
+        align-self: stretch;
+        flex: 0 0 var(--path-width);
+        overflow: clip;
+    }
+
+    .elephpant-stop[data-from="right"] .elephpant-path {
+        transform: scaleX(-1);
+    }
+
+    .elephpant-walker,
+    .elephpant-print {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .elephpant-walker {
+        z-index: 1;
+        width: 3.25rem;
+    }
+
+    .elephpant-walker svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        /* Scroll distance picks a frame of this paused walk cycle. */
+        .elephpant-walker.is-walking :is(.leg, .body, .ear, .head) {
+            animation-duration: 660ms;
+            animation-timing-function: ease-in-out;
+            animation-delay: var(--gait-delay, 0ms);
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            animation-play-state: paused;
+        }
+
+        .elephpant-walker.is-walking .leg {
+            transform-box: fill-box;
+            transform-origin: 50% 6%;
+            animation-name: elephpant-step;
+        }
+
+        .elephpant-walker.is-walking .body {
+            animation-name: elephpant-weight;
+            animation-direction: normal;
+        }
+
+        .elephpant-walker.is-walking .ear {
+            transform-origin: 40px 13px;
+            animation-name: elephpant-ear;
+        }
+
+        .elephpant-walker.is-walking .head {
+            transform-origin: 40px 23px;
+            animation-name: elephpant-nod;
+        }
+
+        .elephpant-walker.is-walking :is(.opposite, .head) {
+            animation-direction: alternate-reverse;
+        }
+    }
+
+    @keyframes elephpant-step {
+        from { transform: rotate(-13deg) translateY(-.7px); }
+        to { transform: rotate(12deg); }
+    }
+
+    @keyframes elephpant-weight {
+        50% { transform: translateY(.85px); }
+    }
+
+    @keyframes elephpant-ear {
+        from { transform: rotate(-3deg); }
+        to { transform: rotate(4deg); }
+    }
+
+    @keyframes elephpant-nod {
+        from { transform: rotate(-2deg); }
+        to { transform: rotate(2deg); }
+    }
+
+    .elephpant-print {
+        width: .7rem;
+        height: auto;
+        opacity: .6;
+    }
+
+    .elephpant-stop p {
+        --bubble-edge: color-mix(in srgb, var(--brand) 38%, var(--surface));
+        position: relative;
+        max-width: 25ch;
+        margin: .5rem 1rem .5rem 0;
+        padding: .35rem .7rem;
+        border: 1px solid var(--bubble-edge);
+        border-radius: 1.05rem .9rem 1rem .7rem;
+        background: var(--surface);
+        color: var(--brand-strong);
+        font: 400 1rem/1.2 "Caveat", cursive;
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
+        opacity: 0;
+        transform: translateY(.2rem);
+        transition: opacity 160ms ease-out, transform 180ms ease-out;
+    }
+
+    .elephpant-stop p::before {
+        content: "";
+        position: absolute;
+        top: 65%;
+        left: -.28rem;
+        width: .51rem;
+        height: .51rem;
+        background: var(--surface);
+        border: solid var(--bubble-edge);
+        border-width: 0 0 1px 1px;
+        transform: rotate(45deg) skew(-8deg, -8deg);
+    }
+
+    .elephpant-stop[data-from="right"] p {
+        margin-inline: 1rem 0;
+        border-radius: .9rem 1.05rem .7rem 1rem;
+    }
+
+    .elephpant-stop[data-from="right"] p::before {
+        right: -.28rem;
+        left: auto;
+        transform: rotate(225deg) skew(-8deg, -8deg);
+    }
+
+    .elephpant-stop.is-speaking p {
+        opacity: 1;
+        transform: none;
+    }
+
+    .has-elephpant :is(.section, .logo-wall):has(> .elephpant-stop) {
+        padding-top: 0;
+    }
+
+    .has-elephpant .history:has(> .elephpant-stop) {
+        --guide-lift: 60px;
+        margin-block-start: calc(-1 * var(--guide-lift));
+    }
+
+    .has-elephpant .elephpant-stop + .history__intro {
+        padding-block-start: var(--guide-lift);
+    }
+
+    @media (min-width: 40rem) {
+        .has-elephpant .section > .elephpant-stop {
+            --stop-height: 8rem;
+        }
+
+        .has-elephpant .ecosystem > .elephpant-stop {
+            --stop-height: 7rem;
+        }
+
+        .has-elephpant #language > .elephpant-stop {
+            --stop-height: 6rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .elephpant-print {
+            display: none;
+        }
+
+        .elephpant-stop p {
+            transition: none;
+            transform: none;
+        }
+    }
+}

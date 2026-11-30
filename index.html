@@ -39,6 +39,7 @@
 <link rel="stylesheet" type="text/css" href="/styles/search-modal.css" media="screen">
 <link rel="stylesheet" type="text/css" href="/styles/homepage.css" media="screen">
 <link rel="stylesheet" type="text/css" href="/styles/shared-footer.css" media="screen">
+<link rel="stylesheet" href="/styles/elephpant.css">
 
 <script type="text/javascript" src="/js/ext/FuzzySearch.min.js"></script>
 <script type="text/javascript" src="/js/search.js"></script>
@@ -47,6 +48,7 @@
 <script type="text/javascript" src="/js/copy-code.js"></script>
 <script type="text/javascript" src="/js/homepage.js"></script>
 <script type="module" src="/js/button-ink.js"></script>
+<script type="module" src="/js/elephpant.js"></script>
 
 <meta name="Description" content="Build websites, APIs, and applications with PHP: a modern, open source language with mature tools and a global community." />
 
@@ -130,6 +132,57 @@
   </header>
   <div class="home-page">
 
+    <template id="elephpant-actor">
+      <span class="elephpant-walker" aria-hidden="true">
+        <svg width="64" height="48" viewBox="0 0 64 48">
+          <g fill="#9a83da" stroke="#493565" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+            <!-- The far feet sit higher on the ground and move opposite their near partners. -->
+            <g fill="#71609f">
+              <path class="leg opposite" d="M18 26h7l1 12q0 2-2 2h-4q-1.5 0-1.5-2Z"/>
+              <path class="leg" d="M38 25h6l3 12q.5 2-1.5 2h-4q-1.6 0-2-2Z"/>
+            </g>
+
+            <g class="body">
+              <path fill="none" d="M11 21C5.5 20 9 29.6 4.5 30.7"/>
+              <path fill="#75609e" d="M5.2 28.8c-2 .2-3.2 1.5-3.2 3.5 2.5.4 4.1-1 3.2-3.5Z"/>
+            </g>
+
+            <g class="leg">
+              <path d="m10.2 26.4 9.5 1.3-2.2 13q-.3 1.8-2.2 1.8h-4q-2.3 0-2.1-2.3Z"/>
+              <path fill="#dbc9ed" stroke="none" d="m10.2 40.3 1.5.1-.1 1.1h-1.3Zm2.6.1h1.5l-.1 1.1h-1.5Z"/>
+            </g>
+            <g class="leg opposite">
+              <path d="m32.2 26.5 8.7-1.1-.6 15q0 2-2.1 2h-4.3q-1.8 0-1.8-2Z"/>
+              <path fill="#dbc9ed" stroke="none" d="M33.2 40h1.6v1.3h-1.6Zm2.6 0h1.6v1.3h-1.6Z"/>
+            </g>
+
+            <g class="body">
+              <path d="M8.8 25.4C8.6 17 13.7 12.2 22 12c6.2-.3 11.3 2.2 16.4 1.6 4.6.6 7 5 6.6 11.3-.3 5-3 8.4-7.8 8.8l-7.7.5c-5.1.8-9.7.4-13.7-.9-4.5-1.2-6.8-3.1-7-7.9Z"/>
+              <path fill="none" stroke="#d8c9f4" stroke-width="1.4" d="M11.5 19.3c2.5-4.4 7.4-6.4 13-5.8"/>
+              <path fill="none" stroke="#7962af" d="M18.4 31.6c2.8 1.1 6.4 1.4 9.1.9"/>
+
+              <g class="head">
+                <path d="M32.8 17.3c-.2-6.5 3.9-10 9.4-10.1 6.4-.2 10.1 4.3 10.5 9.8.2 4.2.2 8.8 2.1 10.2 1.3 1 3 .1 3.7-1.9.4-1.2.6-2.8.3-4.3-.1-1.2.7-1.9 1.6-1.7 1.4.3 2 2.7 1.9 4.6-.1 5.2-2.7 9.6-7 9.5-4.8 0-7.1-4.1-8.7-7.1-2.8 2.5-6 3-9.2 1.7-3.4-1.5-4.9-5.9-4.6-10.7Z"/>
+                <path fill="none" stroke="#dfd2f6" stroke-width="1.2" d="M40.3 8.9c3.7-.9 7.5.3 9.5 3.7"/>
+                <path fill="#fdf2dc" stroke-width=".9" d="M46.4 25c1.3 1.2 2.8 1.6 4.1 1.2-.8 2.6-3.3 3-5.4 1.7"/>
+                <path fill="none" stroke="#634c88" stroke-width=".95" d="M46.4 23.6q1 .9 2.1.2"/>
+                <path fill="none" stroke-width="1" d="M45.9 16.2q1.3-1.2 2.7-.3"/>
+                <ellipse cx="47.6" cy="18.7" rx="1.35" ry="1.75" fill="#372b4b" stroke="none"/>
+                <circle cx="48" cy="18.1" r=".43" fill="#fff9ed" stroke="none"/>
+                <path fill="none" stroke="#725d9c" stroke-width=".85" d="m52.1 24-1.4.6m2.9 2.5-1.2 1"/>
+
+                <g class="ear">
+                  <path fill="#b7a0e8" d="M40.5 13c-1.3-2.4-4.8-3.7-8.7-2.6-3.9 1-7.1 4.1-5.7 8.1-1 2.2.7 4.9 3.1 5.7.1 2.8 3.1 4.5 5.2 3.2 4.1-2.4 4.6-7.3 4.6-10.8"/>
+                  <path fill="none" stroke="#e0d0f7" stroke-width="1.15" d="M27.8 16.6c.5-2.3 3.3-4.4 6.1-4.6"/>
+                  <path fill="none" stroke="#8c73b5" stroke-width="1" d="M30.2 22.1c2.6.1 4.4-1.3 5.1-3.7"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </span>
+      <img class="elephpant-print" src="/images/homepage/elephpant-print.svg" width="14" height="11" alt="">
+    </template>
     <main id="main" class="page-guides">
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero__grid" aria-hidden="true"></div>
@@ -222,6 +275,15 @@
       </section>
 
       <section id="proof" class="logo-wall" aria-labelledby="proof-heading">
+        <div
+          class="elephpant-stop"
+          data-from="right"
+          data-route="M0 50 Q55 69 100 50"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <p>Hang on. NASA runs PHP?</p>
+        </div>
         <div class="container">
           <h2 id="proof-heading" class="logo-wall__eyebrow">Powered by PHP</h2>
           <div class="logo-wall__body">
@@ -305,6 +367,17 @@
       </section>
 
       <section id="language" class="section" aria-labelledby="language-heading">
+        <div
+          class="elephpant-stop"
+          data-from="left"
+          data-route="M0 50 H100"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <div class="elephpant-incline">
+            <p>I don't need any of this, I'm an elephant.</p>
+          </div>
+        </div>
         <div class="container">
           <div class="section-intro section-intro--center">
             <h2 id="language-heading" class="section-title section-title--large">
@@ -996,6 +1069,15 @@ class </span><span class="default">GreetCommand
 
       <section id="ecosystem" class="section section--tinted ecosystem" aria-labelledby="ecosystem-heading">
         <div class="hatch" aria-hidden="true"></div>
+        <div
+          class="elephpant-stop"
+          data-from="left"
+          data-route="M0 38 Q44 50 100 50"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <p>Is there a package full of yummy food?</p>
+        </div>
         <div class="container">
           <div class="section-intro section-intro--split">
             <h2 id="ecosystem-heading" class="section-title">
@@ -1071,6 +1153,15 @@ class </span><span class="default">GreetCommand
       </section>
 
       <section id="release" class="section" aria-labelledby="release-heading">
+        <div
+          class="elephpant-stop"
+          data-from="right"
+          data-route="M0 50 Q62 65 100 50"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <p>8.6? I give it a 10.</p>
+        </div>
         <div class="container">
           <div class="section-intro section-intro--split">
             <h2 id="release-heading" class="section-title">
@@ -1131,6 +1222,15 @@ class </span><span class="default">GreetCommand
       </section>
 
       <section id="community" class="section section--lavender circuit-texture" aria-labelledby="community-heading">
+        <div
+          class="elephpant-stop"
+          data-from="left"
+          data-route="M0 42 Q35 42 100 50"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <p>Oh, hey! That’s my herd.</p>
+        </div>
         <div class="container community">
           <div class="community__intro">
             <h2 id="community-heading" class="section-title">
@@ -1175,6 +1275,15 @@ class </span><span class="default">GreetCommand
       </section>
 
       <section id="start" class="section" aria-labelledby="start-heading">
+        <div
+          class="elephpant-stop"
+          data-from="right"
+          data-route="M0 58 Q38 50 100 50"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <p>My first word was echo.</p>
+        </div>
         <div class="container">
           <div class="section-intro section-intro--split">
             <div>
@@ -1224,6 +1333,15 @@ class </span><span class="default">GreetCommand
       </section>
 
       <section id="history" data-release-history aria-labelledby="history-heading" class="history">
+        <div
+          class="elephpant-stop"
+          data-from="left"
+          data-route="M0 50 Q58 32 100 50"
+          role="note"
+          aria-label="The elePHPant says"
+        >
+          <p>I still remember version 6...</p>
+        </div>
         <div class="container history__intro">
           <h2 id="history-heading" class="section-title section-title--small">PHP through the years</h2>
           <p class="history__hint">
