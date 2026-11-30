@@ -6,6 +6,12 @@
  * file holds the homepage's own tokens and layout.
  */
 
+@font-face {
+    font-family: "Satisfy";
+    src: url("/fonts/Satisfy/woff2/satisfy-latin.woff2") format("woff2");
+    font-display: swap;
+}
+
 /* --- Tokens ------------------------------------------------------------- */
 
 :root {
@@ -59,6 +65,30 @@
 .section-title--small {
     max-width: none;
     letter-spacing: -.025em;
+}
+
+.section-title__handwritten {
+    position: relative;
+    display: inline-block;
+    color: var(--brand);
+    font-family: "Satisfy", cursive;
+    font-size: 1.075em;
+    line-height: .82;
+    font-weight: 400;
+    font-feature-settings: normal;
+    letter-spacing: normal;
+    transform: rotate(-2deg);
+}
+
+.section-title__handwritten::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -.11em;
+    height: .16em;
+    background-color: currentColor;
+    mask: url("/images/homepage/handwritten-underline.svg") center / 100% 100% no-repeat;
+    pointer-events: none;
 }
 
 .section-intro--center {
