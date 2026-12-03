@@ -196,6 +196,7 @@
 .dot-paper {
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background-image: radial-gradient(var(--draft) .7px, transparent .7px);
     background-size: 12px 12px;
     opacity: .3;
@@ -268,10 +269,6 @@
 
 .hero__accent {
     color: var(--brand);
-}
-
-.dark .hero__accent {
-    color: var(--ink);
 }
 
 .hero__lead {
@@ -510,6 +507,10 @@
     fill: currentColor;
 }
 
+.logo-wall__mark--full {
+    display: none;
+}
+
 .logo-wall__wordmark {
     display: none;
     font-size: 1rem;
@@ -597,25 +598,6 @@
     width: 100%;
     height: 100%;
     fill: none;
-}
-
-.language-panel__footer {
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    padding: 1.25rem 2rem;
-    font-size: .875rem;
-    line-height: 1.25rem;
-    color: var(--muted);
-}
-
-.language-panel__since {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    font-family: var(--font-mono);
-    font-size: .75rem;
-    line-height: 1rem;
 }
 
 /* --- Code showcase ----------------------------------------------------------- */
@@ -912,7 +894,6 @@
 
 .ecosystem__stats {
     position: relative;
-    overflow: hidden;
     padding: 2rem 2rem 4rem;
     border-bottom: 1px solid var(--line);
     border-radius: 1.5rem 1.5rem 0 0;
@@ -966,6 +947,49 @@
     font-size: .875rem;
     line-height: 1.25rem;
     color: var(--muted);
+}
+
+.stat-hint {
+    position: relative;
+}
+
+.stat-hint__term {
+    text-decoration: underline dotted;
+    text-underline-offset: .25em;
+    cursor: help;
+}
+
+.stat-hint__term:focus-visible {
+    outline-offset: 2px;
+}
+
+.stat-hint__tip {
+    position: absolute;
+    top: calc(100% + .5rem);
+    left: 0;
+    z-index: 10;
+    width: max-content;
+    max-width: 15rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: .8125rem;
+    line-height: 1.125rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .15s ease, visibility .15s;
+}
+
+.stat-hint__tip code {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+}
+
+.stat-hint:hover .stat-hint__tip,
+.stat-hint:focus-within .stat-hint__tip {
+    opacity: 1;
+    visibility: visible;
 }
 
 .ecosystem__composer {
@@ -1207,8 +1231,7 @@
 .dark .release-card__logo {
     fill: var(--ink);
 }
-.dark .release-card__numeral,
-.dark .release-card__dates a {
+.dark .release-card__numeral {
     color: var(--ink);
 }
 
@@ -1354,6 +1377,11 @@
     background: #342a47;
 }
 
+/* The footer's tint is too dark for --brand text to meet 4.5:1 contrast */
+.foundation-card__footer .text-link--brand {
+    color: var(--brand-strong);
+}
+
 /* --- Get started ----------------------------------------------------------------- */
 
 #start {
@@ -1464,7 +1492,7 @@
 
 .history__track {
     position: relative;
-    height: 7rem;
+    height: 8rem;
 }
 
 .history__release {
@@ -1542,6 +1570,31 @@
 
 .history__mark--major .history__label {
     font-size: .75rem;
+}
+
+/* Sits above the label; the track is tall enough that the scroller doesn't clip it. */
+.history__tip {
+    position: absolute;
+    bottom: calc(100% + 1.75rem);
+    left: 50%;
+    padding: .25rem .5rem;
+    border-radius: .375rem;
+    background: var(--ink);
+    color: var(--paper);
+    white-space: nowrap;
+    font-size: .75rem;
+    line-height: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity .15s ease, visibility .15s;
+}
+
+.history__mark:hover .history__tip,
+.history__mark:focus-visible .history__tip {
+    opacity: 1;
+    visibility: visible;
 }
 
 /* The ruler uses repeating gradients so its fine ticks stay crisp at any width. */
@@ -1680,14 +1733,16 @@
         display: inline;
     }
 
-    .split__body {
-        padding: 3rem;
+    .logo-wall__mark--compact {
+        display: none;
     }
 
-    .language-panel__footer {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+    .logo-wall__mark--full {
+        display: block;
+    }
+
+    .split__body {
+        padding: 3rem;
     }
 
     .code-showcase {
@@ -1879,10 +1934,6 @@
         min-height: 30rem;
         border-top: 0;
         border-left: 1px solid var(--line);
-    }
-
-    .language-panel__footer {
-        padding-inline: 3.5rem;
     }
 
     .code-showcase__layout {
