@@ -1,7 +1,13 @@
 <?php
 
 // Serve the web-php snapshot; ?theme=dark renders it dark without JavaScript.
-$html = file_get_contents(__DIR__ . '/snapshot.html');
+// ?variant=blue serves the snapshot in variants/blue/ instead.
+$variant = $_GET['variant'] ?? null;
+$snapshot = is_string($variant) && preg_match('/^[a-z0-9-]+$/', $variant) && is_file(__DIR__ . "/variants/$variant/snapshot.html")
+    ? __DIR__ . "/variants/$variant/snapshot.html"
+    : __DIR__ . '/snapshot.html';
+
+$html = file_get_contents($snapshot);
 
 if (($_GET['theme'] ?? null) === 'dark') {
     $html = str_replace('<html xmlns="http://www.w3.org/1999/xhtml" lang="en">', '<html xmlns="http://www.w3.org/1999/xhtml" lang="en" class="dark">', $html);

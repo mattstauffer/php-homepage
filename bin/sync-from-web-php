@@ -14,20 +14,32 @@ The only changes made to the HTML are the ones a static host needs:
 CSS and JS use root-relative paths, so serve this repo from a web root
 (e.g. `php -S localhost:8000`) rather than opening snapshot.html directly.
 
-Usage: bin/sync-from-web-php [path/to/web-php]   (default: ../web-php)
+With --variant NAME, the snapshot goes to variants/NAME/ instead, with its own
+copy of every asset, and the asset URLs in its HTML and CSS point there. That
+lets a second web-php branch be previewed alongside the main snapshot.
+
+Usage: bin/sync-from-web-php [--variant NAME] [path/to/web-php]   (default: ../web-php)
 """
 
+import argparse
 import re
 import shutil
 import socket
 import subprocess
-import sys
 import time
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_PHP = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / 'web-php').resolve()
+
+args = argparse.ArgumentParser()
+args.add_argument('web_php', nargs='?', default=ROOT.parent / 'web-php')
+args.add_argument('--variant')
+args = args.parse_args()
+
+WEB_PHP = Path(args.web_php).resolve()
+OUT = ROOT / 'variants' / args.variant if args.variant else ROOT
+PREFIX = f'/variants/{args.variant}/' if args.variant else '/'
 PUBLIC = WEB_PHP / 'public'
 PHP_NET = 'https://www.php.net/'
 
@@ -97,6 +109,15 @@ def assets(html: str) -> set[str]:
     return found
 
 
+def prefix_assets(text: str) -> str:
+    """Point root-relative asset URLs at a variant's own copies."""
+    if PREFIX == '/':
+        return text
+    dirs = '|'.join(ASSET_DIRS)
+    text = re.sub(r'\b(href|src)="/(%s)' % dirs, lambda m: f'{m[1]}="{PREFIX}{m[2]}', text)
+    return re.sub(r'''url\(\s*(['"]?)/(%s)''' % dirs, lambda m: f'url({m[1]}{PREFIX}{m[2]}', text)
+
+
 def main():
     if not (PUBLIC / 'index.php').is_file():
         raise SystemExit(f'web-php checkout not found at {WEB_PHP}')
@@ -104,16 +125,19 @@ def main():
     html = rewrite(render())
 
     for directory in ASSET_DIRS:
-        shutil.rmtree(ROOT / directory, ignore_errors=True)
+        shutil.rmtree(OUT / directory, ignore_errors=True)
 
     for path in sorted(assets(html)):
-        target = ROOT / path
+        target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(PUBLIC / path, target)
-        print(f'copied {path}')
+        if PREFIX != '/' and path.endswith('.css'):
+            target.write_text(prefix_assets((PUBLIC / path).read_text()))
+        else:
+            shutil.copyfile(PUBLIC / path, target)
+        print(f'copied {target.relative_to(ROOT)}')
 
-    (ROOT / 'snapshot.html').write_text(html)
-    print('wrote snapshot.html')
+    (OUT / 'snapshot.html').write_text(prefix_assets(html))
+    print(f'wrote {(OUT / "snapshot.html").relative_to(ROOT)}')
 
 
 main()

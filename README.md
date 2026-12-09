@@ -31,6 +31,18 @@ To refresh the snapshot from a local web-php checkout (defaults to `../web-php`)
 bin/sync-from-web-php [path/to/web-php]
 ```
 
+## Variants
+
+`?variant=NAME` serves `variants/NAME/snapshot.html` instead of the main snapshot, so a second web-php branch can be previewed before it's merged. Each variant has its own copy of every asset, and the asset URLs in its HTML and CSS point at `/variants/NAME/`. It works alongside `?theme=dark` and `?brand=old`.
+
+- `?variant=blue`: the `mes/front-page-blue` branch, which leans bluer, like the current php.net (blue header bar, navy dark mode, purple hero wash).
+
+To refresh a variant, check out its branch in web-php and run:
+
+```sh
+bin/sync-from-web-php --variant blue [path/to/web-php]
+```
+
 ## Viewing
 
 The CSS and JS use root-relative paths, so serve the repo from a web root rather than opening `snapshot.html` directly:
