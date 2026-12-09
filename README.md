@@ -44,3 +44,7 @@ Search doesn't work in the snapshot, because it loads its index from a PHP endpo
 ## Dark mode without JavaScript
 
 `index.php` serves `index.html` unchanged, except that `?theme=dark` adds `class="dark"` to the `<html>` tag. That lets tools that don't run JavaScript, like WebAIM's WAVE, check the dark theme. In a normal browser, `js/site-header.js` then reapplies your saved or system theme, so use the theme toggle there instead.
+
+## php.net purple
+
+`?brand=old` swaps our purple (`#6b4cda`) for the blue-purple on the current php.net homepage (`#4F5B93`, or `rgb(79, 91, 147)`). `index.php` adds a small `<style>` block that overrides the `--brand` and `--brand-strong` tokens. It uses the same color in dark mode. It works alongside `?theme=dark`, e.g. `/?brand=old&theme=dark`.
