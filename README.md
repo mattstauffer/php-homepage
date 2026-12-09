@@ -24,7 +24,7 @@ The new content explains PHP’s role across the web, shows its package ecosyste
 
 ## Source
 
-`index.html` and everything under `styles/`, `js/`, `fonts/`, and `images/` are a snapshot of the homepage in [web-php](https://github.com/php/web-php), rendered from `public/index.php`. The CSS, JS, fonts, and images are byte-for-byte copies. The HTML matches the rendered output exactly, except for URLs: the `<base>` tag is removed, `/cached.php?...&f=X` asset URLs point straight at `/X`, and page links point at `https://www.php.net/`.
+`snapshot.html` and everything under `styles/`, `js/`, `fonts/`, and `images/` are a snapshot of the homepage in [web-php](https://github.com/php/web-php), rendered from `public/index.php`. The CSS, JS, fonts, and images are byte-for-byte copies. The HTML matches the rendered output exactly, except for URLs: the `<base>` tag is removed, `/cached.php?...&f=X` asset URLs point straight at `/X`, and page links point at `https://www.php.net/`.
 To refresh the snapshot from a local web-php checkout (defaults to `../web-php`):
 
 ```sh
@@ -33,7 +33,7 @@ bin/sync-from-web-php [path/to/web-php]
 
 ## Viewing
 
-The CSS and JS use root-relative paths, so serve the repo from a web root rather than opening `index.html` directly:
+The CSS and JS use root-relative paths, so serve the repo from a web root rather than opening `snapshot.html` directly:
 
 ```sh
 php -S localhost:8000
@@ -43,7 +43,7 @@ Search doesn't work in the snapshot, because it loads its index from a PHP endpo
 
 ## Dark mode without JavaScript
 
-`index.php` serves `index.html` unchanged, except that `?theme=dark` adds `class="dark"` to the `<html>` tag. That lets tools that don't run JavaScript, like WebAIM's WAVE, check the dark theme. In a normal browser, `js/site-header.js` then reapplies your saved or system theme, so use the theme toggle there instead.
+`index.php` serves `snapshot.html` unchanged, except that `?theme=dark` adds `class="dark"` to the `<html>` tag. That lets tools that don't run JavaScript, like WebAIM's WAVE, check the dark theme. In a normal browser, `js/site-header.js` then reapplies your saved or system theme, so use the theme toggle there instead.
 
 ## php.net purple
 

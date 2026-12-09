@@ -12,7 +12,7 @@ The only changes made to the HTML are the ones a static host needs:
     server's origin become https://www.php.net/ URLs.
 
 CSS and JS use root-relative paths, so serve this repo from a web root
-(e.g. `php -S localhost:8000`) rather than opening index.html directly.
+(e.g. `php -S localhost:8000`) rather than opening snapshot.html directly.
 
 Usage: bin/sync-from-web-php [path/to/web-php]   (default: ../web-php)
 """
@@ -112,8 +112,8 @@ def main():
         shutil.copyfile(PUBLIC / path, target)
         print(f'copied {path}')
 
-    (ROOT / 'index.html').write_text(html)
-    print('wrote index.html')
+    (ROOT / 'snapshot.html').write_text(html)
+    print('wrote snapshot.html')
 
 
 main()
