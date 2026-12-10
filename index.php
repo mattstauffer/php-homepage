@@ -30,4 +30,18 @@ if (($_GET['brand'] ?? null) === 'old') {
     $html = str_replace('</head>', $style . '</head>', $html);
 }
 
+// Keep ?variant, ?brand and ?theme on the links between the snapshotted pages,
+// so navigating doesn't drop back to the main snapshot.
+$params = array_intersect_key($_GET, array_flip(['variant', 'brand', 'theme']));
+$params = array_filter($params, 'is_string');
+
+if ($params) {
+    $query = htmlspecialchars(http_build_query($params));
+    $html = preg_replace_callback(
+        '#href="/((?:downloads|get-involved|support)\.php)?(?:\?([^"\#]*))?(\#[^"]*)?"#',
+        fn ($m) => 'href="/' . ($m[1] ?? '') . '?' . (($m[2] ?? '') !== '' ? $m[2] . '&amp;' : '') . $query . ($m[3] ?? '') . '"',
+        $html,
+    );
+}
+
 echo $html;
