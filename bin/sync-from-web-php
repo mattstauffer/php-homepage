@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """
-Snapshot the web-php homepage into this repo.
+Snapshot the web-php homepage (and the other redesigned pages) into this repo.
 
-Renders public/index.php from a local web-php checkout and copies the
-rendered HTML plus every CSS, JS, font, and image file it uses, byte for byte.
+Renders public/index.php and the PAGES below from a local web-php checkout and
+copies the rendered HTML plus every CSS, JS, font, and image file they use,
+byte for byte.
 The only changes made to the HTML are the ones a static host needs:
 
   - <base href> (which points at the local render server) is removed.
   - /cached.php?t=...&f=X asset URLs become their direct /X paths.
-  - Root-relative page links (/docs.php, /releases/8.6/, ...) and the render
-    server's origin become https://www.php.net/ URLs.
+  - Page links (/docs.php, /releases/8.6/, ...) and the render server's
+    origin become https://www.php.net/ URLs, except links to the homepage and
+    the PAGES snapshotted here, which stay local.
+
+Each page in PAGES is written to pages/NAME.html and served by NAME.php.
 
 CSS and JS use root-relative paths, so serve this repo from a web root
 (e.g. `php -S localhost:8000`) rather than opening snapshot.html directly.
@@ -50,8 +54,14 @@ ASSET_DIRS = ('styles/', 'fonts/', 'js/', 'images/')
 # Assets referenced from JS rather than from the HTML or CSS.
 EXTRA_ASSETS = ['images/php_konami.gif']
 
+# Other pages using the redesign, snapshotted alongside the homepage.
+PAGES = ['downloads.php', 'get-involved.php', 'support.php']
 
-def render() -> str:
+# Page links that stay local rather than pointing at php.net.
+LOCAL_PAGES = ('', *PAGES)
+
+
+def render(path: str) -> str:
     with socket.socket() as s:
         s.bind(('127.0.0.1', 0))
         port = s.getsockname()[1]
@@ -65,7 +75,7 @@ def render() -> str:
     try:
         for _ in range(50):
             try:
-                with urllib.request.urlopen(f'http://127.0.0.1:{port}/') as response:
+                with urllib.request.urlopen(f'http://127.0.0.1:{port}/{path}') as response:
                     html = response.read().decode()
                 break
             except OSError:
@@ -88,9 +98,12 @@ def rewrite(html: str) -> str:
         attr, path = match[1], match[2]
         if path.startswith(ASSET_DIRS):
             return match[0]
+        if re.split(r'[?#]', path)[0] in LOCAL_PAGES:
+            return f'{attr}="/{path}"'
         return f'{attr}="{PHP_NET}{path}"'
 
-    return re.sub(r'\b(href|src)="/(?!/)([^"]*)"', link, html)
+    # Root-relative and document-relative (downloads.php?source=Y) links alike.
+    return re.sub(r'\b(href|src)="/?(?![a-z][a-z0-9+.-]*:|/|#)([^"]*)"', link, html)
 
 
 def assets(html: str) -> set[str]:
@@ -122,12 +135,14 @@ def main():
     if not (PUBLIC / 'index.php').is_file():
         raise SystemExit(f'web-php checkout not found at {WEB_PHP}')
 
-    html = rewrite(render())
+    html = rewrite(render(''))
+    pages = {page: rewrite(render(page)) for page in PAGES}
 
     for directory in ASSET_DIRS:
         shutil.rmtree(OUT / directory, ignore_errors=True)
+    shutil.rmtree(OUT / 'pages', ignore_errors=True)
 
-    for path in sorted(assets(html)):
+    for path in sorted(set().union(*map(assets, [html, *pages.values()]))):
         target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         if PREFIX != '/' and path.endswith('.css'):
@@ -138,6 +153,12 @@ def main():
 
     (OUT / 'snapshot.html').write_text(prefix_assets(html))
     print(f'wrote {(OUT / "snapshot.html").relative_to(ROOT)}')
+
+    (OUT / 'pages').mkdir()
+    for page, page_html in pages.items():
+        target = OUT / 'pages' / page.replace('.php', '.html')
+        target.write_text(prefix_assets(page_html))
+        print(f'wrote {target.relative_to(ROOT)}')
 
 
 main()

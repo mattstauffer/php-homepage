@@ -1,11 +1,14 @@
 <?php
 
-// Serve the web-php snapshot; ?theme=dark renders it dark without JavaScript.
-// ?variant=blue serves the snapshot in variants/blue/ instead.
+// Serve a web-php snapshot (snapshot.html, or pages/NAME.html for the other
+// pages, which NAME.php includes this file to serve); ?theme=dark renders it
+// dark without JavaScript. ?variant=blue serves the copy in variants/blue/
+// instead, when it has one.
+$page ??= 'snapshot.html';
 $variant = $_GET['variant'] ?? null;
-$snapshot = is_string($variant) && preg_match('/^[a-z0-9-]+$/', $variant) && is_file(__DIR__ . "/variants/$variant/snapshot.html")
-    ? __DIR__ . "/variants/$variant/snapshot.html"
-    : __DIR__ . '/snapshot.html';
+$snapshot = is_string($variant) && preg_match('/^[a-z0-9-]+$/', $variant) && is_file(__DIR__ . "/variants/$variant/$page")
+    ? __DIR__ . "/variants/$variant/$page"
+    : __DIR__ . "/$page";
 
 $html = file_get_contents($snapshot);
 

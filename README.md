@@ -25,6 +25,8 @@ The new content explains PHP’s role across the web, shows its package ecosyste
 ## Source
 
 `snapshot.html` and everything under `styles/`, `js/`, `fonts/`, and `images/` are a snapshot of the homepage in [web-php](https://github.com/php/web-php), rendered from `public/index.php`. The CSS, JS, fonts, and images are byte-for-byte copies. The HTML matches the rendered output exactly, except for URLs: the `<base>` tag is removed, `/cached.php?...&f=X` asset URLs point straight at `/X`, and page links point at `https://www.php.net/`.
+The other pages using the redesign (`downloads.php`, `get-involved.php`, and `support.php`) are snapshotted the same way into `pages/`, and served by the matching `.php` files in the repo root. Links between the snapshotted pages (and the homepage) stay local; every other link points at php.net. They're static, so the Downloads page always shows the instructions web-php rendered at sync time (Linux / Debian / default version), whatever you pick in its form.
+
 To refresh the snapshot from a local web-php checkout (defaults to `../web-php`):
 
 ```sh
@@ -33,7 +35,7 @@ bin/sync-from-web-php [path/to/web-php]
 
 ## Variants
 
-`?variant=NAME` serves `variants/NAME/snapshot.html` instead of the main snapshot, so a second web-php branch can be previewed before it's merged. Each variant has its own copy of every asset, and the asset URLs in its HTML and CSS point at `/variants/NAME/`. It works alongside `?theme=dark` and `?brand=old`.
+`?variant=NAME` serves `variants/NAME/snapshot.html` instead of the main snapshot, so a second web-php branch can be previewed before it's merged. Each variant has its own copy of every asset, and the asset URLs in its HTML and CSS point at `/variants/NAME/`. It works alongside `?theme=dark` and `?brand=old`. On the other pages, a variant without its own copy of that page falls back to the main one.
 
 - `?variant=blue`: the `mes/front-page-blue` branch, which leans bluer, like the current php.net (blue header bar, navy dark mode, purple hero wash).
 
