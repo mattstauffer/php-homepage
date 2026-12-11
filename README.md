@@ -39,6 +39,7 @@ bin/sync-from-web-php [path/to/web-php]
 
 - `?variant=blue`: the `mes/front-page-blue` branch, which leans bluer, like the current php.net (blue header bar, navy dark mode, purple hero wash). Its Downloads, Get Involved, and Help pages come from `mes/front-page-other-page` with the blue commit applied on top, plus `content.css` ported to that branch's renamed color tokens (`--accent`/`--accent-hover` for buttons, `--accent-fg` for purple text and strokes, `--tint` for soft fills).
 - `?variant=stickynav`: the `mes/front-page-sticky-nav` branch, which makes the header sticky on wide screens, hiding it as you scroll down and bringing it back as you scroll up. Only the homepage: that branch isn't built on `mes/front-page-other-page`, so its other pages still have the old design, and they were removed after syncing (along with the assets only they used) to fall back to the main ones.
+- `?variant=stickynav2`: the same branch with uncommitted changes from 2026-12-11, where the header moves with the scroll like a phone's address bar (scrolling down pushes it up out of view a pixel at a time, scrolling up pulls it back) instead of sliding away all at once. Homepage only, for the same reason.
 
 To refresh a variant, check out its branch in web-php and run:
 
