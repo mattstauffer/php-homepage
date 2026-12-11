@@ -145,6 +145,35 @@
       </div>
     </header>
     <div class="container page-layout">
+      <nav class="page-sidebar page-sidebar-nav" aria-label="On this page">
+        <details class="page-sidebar-toggle" open>
+          <summary>On this page</summary>
+          <div class="page-sidebar-body">
+            
+<div class="panel">
+  <div class="headline">Table of Contents</div>
+  <div class="body">
+    <ul>
+      <li><a href="#contributing-to-php">Contributing to PHP</a></li>
+      <li><a href="#ways-to-contribute">Four Best Ways to Contribute</a></li>
+      <li><a href="#php-src">Development of the PHP source</a></li>
+      <li><a href="#references">Useful links for developers</a></li>
+    </ul>
+  </div>
+</div>
+          </div>
+        </details>
+      </nav>
+      <script>
+        // Collapsed by default on smaller devices; always open beside the body.
+        (() => {
+          const details = document.currentScript.previousElementSibling.querySelector('details');
+          const wide = window.matchMedia('(min-width: 64rem)');
+          const sync = () => { details.open = wide.matches; };
+          sync();
+          wide.addEventListener('change', sync);
+        })();
+      </script>
       <main id="main" class="content">
 
 <h2 class="content-title" id="contributing-to-php">Contributing to PHP</h2>
@@ -205,20 +234,6 @@
 </ul>
 
       </main>
-      <aside class="page-sidebar">
-        
-<div class="panel">
-  <div class="headline">Table of Contents</div>
-  <div class="body">
-    <ul>
-      <li><a href="#contributing-to-php">Contributing to PHP</a></li>
-      <li><a href="#ways-to-contribute">Four Best Ways to Contribute</a></li>
-      <li><a href="#php-src">Development of the PHP source</a></li>
-      <li><a href="#references">Useful links for developers</a></li>
-    </ul>
-  </div>
-</div>
-      </aside>
     </div>
   </div>
 <footer class="php-footer">

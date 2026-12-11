@@ -2,7 +2,7 @@
 
 // Serve a web-php snapshot (snapshot.html, or pages/NAME.html for the other
 // pages, which NAME.php includes this file to serve); ?theme=dark renders it
-// dark without JavaScript. ?variant=blue serves the copy in variants/blue/
+// dark without JavaScript. ?variant=NAME serves the copy in variants/NAME/
 // instead, when it has one.
 $page ??= 'snapshot.html';
 $variant = $_GET['variant'] ?? null;
@@ -18,11 +18,12 @@ if (($_GET['theme'] ?? null) === 'dark') {
 
 // ?brand=old swaps our purple for php.net's current blue-purple (#4F5B93), in
 // both themes. The tokens live in a cascade layer, so this unlayered rule wins
-// over the light and dark values alike.
+// over the light and dark values alike; the hover, text and tint tokens derive
+// from --accent, so they follow.
 if (($_GET['brand'] ?? null) === 'old') {
     $style = <<<'HTML'
     <style>
-        :root { --brand: #4f5b93; --brand-strong: #3f4977; }
+        :root { --accent: #4f5b93; }
     </style>
 
     HTML;
