@@ -262,6 +262,11 @@ const colors = {
         name: 'Ink',
         description: 'The redesign\'s near-black body text color (--ink in base.css).',
     },
+    paper: {
+        hex: '#FBFAF8',
+        name: 'Paper',
+        description: 'The redesign\'s warm off-white page background (--paper in base.css).',
+    },
     white: {
         hex: '#FFFFFF',
         name: 'White',
@@ -271,6 +276,21 @@ const colors = {
 
 // Each proposal maps a piece of the page to a key in `colors`.
 const proposals = [
+    {
+        title: 'Right before merging blue navbar',
+        description: 'Jack\'s original design, updated to the point right before we merged the blue navbar.',
+        pros: 'Colors all match.',
+        cons: 'Missing any color callbacks to original PHP design work.',
+        screenshot: 'jack-white.webp',
+        pieces: {
+            'Navbar': 'paper',
+            'PHP text on hero': 'originalAccentPurple',
+            'PHP logos around the site': 'originalAccentPurple',
+            'Accent buttons, etc.': 'originalAccentPurple',
+            'Giant 8.6': 'originalAccentPurple',
+            'Elephant': 'originalAccentPurple',
+        },
+    },
     {
         title: 'PR 2105 right now',
         description: 'The current state of <a href="https://github.com/php/web-php/pull/2105">PR 2105</a>: php.net\'s existing blue-purple on the navbar, and the redesign\'s violet everywhere else.',
