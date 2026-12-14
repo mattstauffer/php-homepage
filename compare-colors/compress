@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Converts each screenshot PNG in this folder to a quality-90 WebP (about 1MB
+# instead of 30MB+) and deletes the PNG. Run it after dropping in new
+# screenshots, then point the proposal's `screenshot:` at the .webp.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+for png in *.png; do
+    [ -e "$png" ] || continue
+    cwebp -quiet -q 90 -sharp_yuv "$png" -o "${png%.png}.webp"
+    rm "$png"
+    echo "$png -> ${png%.png}.webp"
+done

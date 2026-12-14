@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Colors</title>
+<style>
+    :root {
+        --bg: #f6f5f2;
+        --surface: #ffffff;
+        --fg: #1d1d22;
+        --muted: #6a6a75;
+        --border: #e2e0da;
+        --link: #5b3fd0;
+        --column: 66vw;
+        --gap: 24px;
+        --gutter: 16px;
+        color-scheme: light;
+    }
+
+    /* Three columns fit on wide screens; narrower ones show one and a bit. */
+    @media (min-width: 1024px) {
+        :root { --column: calc((100vw - 2 * var(--gutter) - 2 * var(--gap)) / 3); }
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg: #141418;
+            --surface: #1d1d23;
+            --fg: #ececf1;
+            --muted: #9a9aa6;
+            --border: #2e2e37;
+            --link: #a898ff;
+            color-scheme: dark;
+        }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--link); }
+
+    .intro {
+        padding: 24px var(--gutter) 8px;
+        max-width: 720px;
+    }
+
+    .intro h1 { margin: 0 0 4px; font-size: 20px; }
+    .intro p { margin: 0; color: var(--muted); }
+
+    /* Each proposal is a subgrid column, so titles, color lists and
+       screenshots line up across columns even when text lengths differ. */
+    .proposals {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: var(--column);
+        grid-template-rows: auto auto 1fr;
+        gap: 0 var(--gap);
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: var(--gutter);
+        padding: 16px var(--gutter) 48px;
+    }
+
+    .proposals::after {
+        content: "";
+        width: 1px;
+    }
+
+    .proposal {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        scroll-snap-align: start;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .proposal header { padding: 20px 20px 0; }
+    .proposal h2 { margin: 0 0 6px; font-size: 20px; }
+    .proposal header p { margin: 0; color: var(--muted); }
+
+    .verdict {
+        margin: 12px 0 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 10px;
+        font-size: 14px;
+    }
+
+    .verdict dt { font-weight: 600; }
+    .verdict dd { margin: 0; }
+    .verdict .pro { color: #1f7a45; }
+    .verdict .con { color: #b4382b; }
+
+    @media (prefers-color-scheme: dark) {
+        .verdict .pro { color: #5fd08e; }
+        .verdict .con { color: #ff8a7a; }
+    }
+
+    .pieces {
+        list-style: none;
+        margin: 0;
+        padding: 16px 20px 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 6px 16px;
+        align-content: start;
+    }
+
+    .pieces li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+        padding: 2px 8px 2px 3px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+        cursor: help;
+    }
+
+    .chip:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+    .swatch {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+    }
+
+    .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-top: 1px solid var(--border);
+    }
+
+    .shot { cursor: zoom-in; }
+
+    .viewer {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: var(--bg);
+        overflow-y: auto;
+    }
+
+    .viewer::backdrop { background: rgb(0 0 0 / 0.6); }
+
+    .viewer img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .viewer .close {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: rgb(0 0 0 / 0.7);
+        color: #fff;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .viewer .close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    .tooltip {
+        position: fixed;
+        z-index: 10;
+        width: 260px;
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--fg);
+        box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.1s;
+    }
+
+    .tooltip.visible { opacity: 1; }
+    .tooltip .big { height: 64px; }
+    .tooltip .body { padding: 10px 12px 12px; }
+    .tooltip strong { display: block; font-size: 14px; }
+    .tooltip code { color: var(--muted); font-size: 12px; }
+    .tooltip p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="intro">
+    <h1>Color proposals</h1>
+    <p>Scroll sideways to compare. Hover or tap a color to see what it is.</p>
+</div>
+
+<main class="proposals" id="proposals"></main>
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<dialog class="viewer" id="viewer">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <img alt="">
+</dialog>
+
+<script>
+// The stable of colors every proposal draws from.
+const colors = {
+    logoDarkEdge: {
+        hex: '#474A8A',
+        name: 'Logo dark edge',
+        description: 'The dark purple along the outer edge of the PHP logo.',
+    },
+    originalAccentPurple: {
+        hex: '#6B4CDA',
+        name: 'Original accent purple',
+        description: 'The violet accent from Jack McDade\'s original redesign (--accent in base.css).',
+    },
+    oldLogoBase: {
+        hex: '#787CB5',
+        name: 'Old logo base',
+        description: 'The main fill color of the classic PHP logo.',
+    },
+    phpNetNavBar: {
+        hex: '#4F5B93',
+        name: 'php.net navbar',
+        description: 'The blue-purple of the current php.net navigation bar.',
+    },
+    ink: {
+        hex: '#292631',
+        name: 'Ink',
+        description: 'The redesign\'s near-black body text color (--ink in base.css).',
+    },
+    white: {
+        hex: '#FFFFFF',
+        name: 'White',
+        description: 'Plain white.',
+    },
+};
+
+// Each proposal maps a piece of the page to a key in `colors`.
+const proposals = [
+    {
+        title: 'PR 2105 right now',
+        description: 'The current state of <a href="https://github.com/php/web-php/pull/2105">PR 2105</a>: php.net\'s existing blue-purple on the navbar, and the redesign\'s violet everywhere else.',
+        pros: 'Looks nice and bright, while still bringing in the navbar from the old site for continuity.',
+        cons: '"PHP" text in hero, some PHP logos, in purple.',
+        screenshot: 'blue-nav-purple-everything-else.webp',
+        pieces: {
+            'Navbar': 'phpNetNavBar',
+            'PHP text on hero': 'originalAccentPurple',
+            'PHP logos around the site': 'originalAccentPurple',
+            'Accent buttons, etc.': 'originalAccentPurple',
+            'Giant 8.6': 'originalAccentPurple',
+            'Elephant': 'originalAccentPurple',
+        },
+    },
+    {
+        title: 'Nick\'s Dec 13',
+        description: 'Nick Sdot\'s proposal on <a href="https://github.com/php/web-php/pull/2105#issuecomment-7674997653">GitHub</a>, using the purple pulled from the PHP logo\'s dark edge.',
+        pros: 'Logos and navbar in brand-ish colors.',
+        cons: '$logoDarkEdge isn\'t really a brand color, it\'s a Photoshop effect applied to the old logo base; won\'t stand up in argument.',
+        screenshot: 'nick-dec-13.webp',
+        pieces: {
+            'Navbar': 'logoDarkEdge',
+            'PHP text on hero': 'logoDarkEdge',
+            'PHP logos around the site': 'logoDarkEdge',
+            'Accent buttons, etc.': 'originalAccentPurple',
+            'Giant 8.6': 'logoDarkEdge',
+            'Elephant': 'logoDarkEdge',
+        },
+    },
+    {
+        title: 'All Navbar Blue',
+        description: 'Replace all logos and accent colors with navbar blue.',
+        pros: 'No one will complain about lack of continuity.',
+        cons: 'It\'s dark and drab.',
+        screenshot: 'all-navbar-blue.webp',
+        pieces: {
+            'Navbar': 'phpNetNavBar',
+            'PHP text on hero': 'phpNetNavBar',
+            'PHP logos around the site': 'phpNetNavBar',
+            'Accent buttons, etc.': 'phpNetNavBar',
+            'Giant 8.6': 'phpNetNavBar',
+            'Elephant': 'phpNetNavBar',
+        },
+    },
+    {
+        title: 'Matt\'s attempt over the weekend',
+        description: 'Trying to keep the spirit of the site as similar to the existing proposal as possible, while addressing Nick\'s color concerns.',
+        pros: 'No large "PHP" or php logo are in purple.',
+        cons: 'Dropping the purple "PHP" in header, and making the stylized PHP logo a darker less vibrant color, makes the whole design a bit less interesting.',
+        screenshot: 'web-2-proposal.webp',
+        pieces: {
+            'Navbar': 'phpNetNavBar',
+            'PHP text on hero': 'ink',
+            'PHP logos around the site': 'logoDarkEdge',
+            'Accent buttons, etc.': 'originalAccentPurple',
+            'Giant 8.6': 'originalAccentPurple',
+            'Elephant': 'logoDarkEdge',
+        },
+    },
+];
+
+const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+document.getElementById('proposals').innerHTML = proposals.map((proposal) => `
+    <section class="proposal">
+        <header>
+            <h2>${escape(proposal.title)}</h2>
+            <p>${proposal.description}</p>
+            <dl class="verdict">
+                <dt class="pro">Pros</dt>
+                <dd>${escape(proposal.pros)}</dd>
+                <dt class="con">Cons</dt>
+                <dd>${escape(proposal.cons)}</dd>
+            </dl>
+        </header>
+        <ul class="pieces">
+            ${Object.entries(proposal.pieces).map(([piece, key]) => `
+                <li>
+                    <span>${escape(piece)}</span>
+                    <button type="button" class="chip" data-color="${key}">
+                        <span class="swatch" style="background: ${colors[key].hex}"></span>
+                        ${escape(key)}
+                    </button>
+                </li>
+            `).join('')}
+        </ul>
+        <img class="shot" src="${proposal.screenshot}" alt="Full-page screenshot of ${escape(proposal.title)}" loading="lazy">
+    </section>
+`).join('');
+
+const tooltip = document.getElementById('tooltip');
+
+function show(chip) {
+    const color = colors[chip.dataset.color];
+
+    tooltip.innerHTML = `
+        <div class="big" style="background: ${color.hex}"></div>
+        <div class="body">
+            <strong>${escape(color.name)}</strong>
+            <code>${color.hex} · $${escape(chip.dataset.color)}</code>
+            <p>${escape(color.description)}</p>
+        </div>
+    `;
+
+    const rect = chip.getBoundingClientRect();
+    const width = tooltip.offsetWidth;
+    const height = tooltip.offsetHeight;
+    const left = Math.min(Math.max(8, rect.left), window.innerWidth - width - 8);
+    const below = rect.bottom + 8;
+    const top = below + height > window.innerHeight ? rect.top - height - 8 : below;
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+    tooltip.classList.add('visible');
+}
+
+const hide = () => tooltip.classList.remove('visible');
+
+document.addEventListener('pointerover', (e) => {
+    const chip = e.target.closest('.chip');
+    if (chip) show(chip);
+});
+document.addEventListener('pointerout', (e) => {
+    if (e.target.closest('.chip') && !e.relatedTarget?.closest?.('.chip')) hide();
+});
+document.addEventListener('focusin', (e) => {
+    const chip = e.target.closest('.chip');
+    chip ? show(chip) : hide();
+});
+document.addEventListener('focusout', hide);
+document.addEventListener('scroll', hide, true);
+
+// Tapping a screenshot opens it full width; the dialog handles Esc itself.
+const viewer = document.getElementById('viewer');
+const viewerImage = viewer.querySelector('img');
+
+document.getElementById('proposals').addEventListener('click', (e) => {
+    const shot = e.target.closest('.shot');
+    if (!shot) return;
+
+    viewerImage.src = shot.src;
+    viewerImage.alt = shot.alt;
+    viewer.showModal();
+    viewer.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+});
+
+viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => document.body.style.overflow = '');
+</script>
+</body>
+</html>
