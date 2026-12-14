@@ -18,9 +18,9 @@
         color-scheme: light;
     }
 
-    /* Three columns fit on wide screens; narrower ones show one and a bit. */
+    /* Wide screens show three columns plus a peek at the fourth; narrower ones show one and a bit. */
     @media (min-width: 1024px) {
-        :root { --column: calc((100vw - 2 * var(--gutter) - 2 * var(--gap)) / 3); }
+        :root { --column: 30vw; }
     }
 
     @media (prefers-color-scheme: dark) {
