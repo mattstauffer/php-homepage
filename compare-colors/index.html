@@ -6,7 +6,7 @@
 <title>Compare Colors</title>
 <style>
     :root {
-        --bg: #f6f5f2;
+        --bg: #ffffff;
         --surface: #ffffff;
         --fg: #1d1d22;
         --muted: #6a6a75;
@@ -342,6 +342,21 @@ const proposals = [
         pros: 'No large "PHP" or php logo are in purple.',
         cons: 'Dropping the purple "PHP" in header, and making the stylized PHP logo a darker less vibrant color, makes the whole design a bit less interesting.',
         screenshot: 'web-2-proposal.webp',
+        pieces: {
+            'Navbar': 'phpNetNavBar',
+            'PHP text on hero': 'ink',
+            'PHP logos around the site': 'logoDarkEdge',
+            'Accent buttons, etc.': 'originalAccentPurple',
+            'Giant 8.6': 'originalAccentPurple',
+            'Elephant': 'logoDarkEdge',
+        },
+    },
+    {
+        title: 'Weekend attempt, no hero tint',
+        description: 'Same as Matt\'s weekend attempt, but the hero drops its lavender wash and sits on the plain paper background.',
+        pros: 'Calmer and more neutral; the navbar blue no longer sits right on top of a competing purple tint.',
+        cons: 'The hero loses its color entirely, so the top of the page reads flatter and less distinctive.',
+        screenshot: 'proposal-no-hero-tint.webp',
         pieces: {
             'Navbar': 'phpNetNavBar',
             'PHP text on hero': 'ink',
