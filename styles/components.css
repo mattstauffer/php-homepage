@@ -1,5 +1,5 @@
 /*
- * Components shared by the redesigned pages (currently the homepage and the
+ * Components shared by current design pages (currently the homepage and the
  * release pages): the site header, buttons, links, code colors and so on.
  *
  * Loaded after /styles/base.css (tokens, reset, .sr-only) and before the
@@ -78,18 +78,6 @@ body::after {
 @media (prefers-reduced-motion: no-preference) {
     html.smooth-scroll {
         scroll-behavior: smooth;
-    }
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(-6px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
 
@@ -198,7 +186,7 @@ body::after {
 .site-header__bar {
     display: flex;
     max-width: var(--page-width);
-    height: 5.5rem;
+    height: 4rem;
     margin-inline: auto;
     align-items: center;
     justify-content: space-between;
@@ -411,32 +399,4 @@ body::after {
 
 [data-copied] .copy-button__icon--done {
     display: block;
-}
-
-/* --- Toast -------------------------------------------------------------- */
-
-/* A message keyboard.js shows for a few seconds (the "I love PHP" keyboard code). */
-.toast {
-    position: fixed;
-    right: 0;
-    bottom: 1.5rem;
-    left: 0;
-    z-index: 50;
-    width: fit-content;
-    margin-inline: auto;
-    padding: .75rem 1.25rem;
-    border-radius: .75rem;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: .875rem;
-    font-weight: 500;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
-    cursor: pointer;
-    animation: reveal .22s ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .toast {
-        animation: none;
-    }
 }

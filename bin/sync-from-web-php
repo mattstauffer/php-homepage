@@ -52,7 +52,7 @@ PHP_NET = 'https://www.php.net/'
 ASSET_DIRS = ('styles/', 'fonts/', 'js/', 'images/')
 
 # Assets referenced from JS rather than from the HTML or CSS.
-EXTRA_ASSETS = ['images/php_konami.gif']
+EXTRA_ASSETS = []
 
 # Other pages using the redesign, snapshotted alongside the homepage.
 PAGES = ['downloads.php', 'get-involved.php', 'support.php']
