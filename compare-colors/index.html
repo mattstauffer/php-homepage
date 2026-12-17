@@ -366,6 +366,36 @@ const proposals = [
             'Elephant': 'logoDarkEdge',
         },
     },
+    {
+        title: 'Old color, with purple',
+        description: 'The classic PHP logo background color on the hero "PHP" text, logos and elephpant, with the release page\'s violet accent kept for buttons and the giant 8.6.',
+        pros: 'Uses the old PHP logo background color, which some folks prefer. Keeps purple for accents so it feels vibrant.',
+        cons: 'Three colors of blue above the fold, and they clash.',
+        screenshot: 'old-color--with-purple.webp',
+        pieces: {
+            'Navbar': 'phpNetNavBar',
+            'PHP text on hero': 'oldLogoBase',
+            'PHP logos around the site': 'oldLogoBase',
+            'Accent buttons, etc.': 'originalAccentPurple',
+            'Giant 8.6': 'originalAccentPurple',
+            'Elephant': 'oldLogoBase',
+        },
+    },
+    {
+        title: 'Old color, all in',
+        description: 'The classic PHP logo background color on everything below the navbar, both "brand" and "accent".',
+        pros: 'Uses the old PHP logo background color, which some folks prefer. Doesn\'t clash above the fold.',
+        cons: 'The whole thing is a bit flatter and more boring.',
+        screenshot: 'old-color--all-in.webp',
+        pieces: {
+            'Navbar': 'phpNetNavBar',
+            'PHP text on hero': 'oldLogoBase',
+            'PHP logos around the site': 'oldLogoBase',
+            'Accent buttons, etc.': 'oldLogoBase',
+            'Giant 8.6': 'oldLogoBase',
+            'Elephant': 'oldLogoBase',
+        },
+    },
 ];
 
 const escape = (text) => text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
